@@ -12,9 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias([
-            'admin' => IsAdmin::class,
+            'admin' => \App\Http\Middleware\IsAdmin::class,
         ]);
-        $middleware->web(append: IsAdmin::class);
+        $middleware->web(append: \App\Http\Middleware\IsAdmin::class);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //
