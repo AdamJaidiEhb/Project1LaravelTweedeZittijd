@@ -26,6 +26,8 @@ class NewsRequest extends FormRequest
             'image'        => ['nullable','image','max:2048'],
             'content'      => ['required','string'],
             'published_at' => ['nullable','date'],
+            'tags'         => ['nullable','array'],
+        'tags.*'       => ['integer','exists:tags,id'],
         ];
     }
 }

@@ -68,6 +68,8 @@ Route::middleware(['auth','admin'])->prefix('admin')->name('admin.')->group(func
 
     Route::patch('users/{user:id}/toggle-admin', [\App\Http\Controllers\AdminUserController::class, 'toggleAdmin'])
         ->name('users.toggle-admin'); // <— ook op id
+
+        Route::resource('faq-categories', \App\Http\Controllers\AdminFaqCategoryController::class)->except(['show']);
 });
 
 

@@ -13,4 +13,9 @@ class News extends Model
     {
         return $this->belongsTo(User::class, 'user_id');
     }
+
+    public function tags()
+{
+    return $this->belongsToMany(\App\Models\Tag::class);
+}
 }
