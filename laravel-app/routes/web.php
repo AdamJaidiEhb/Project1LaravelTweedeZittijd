@@ -47,6 +47,10 @@ Route::middleware(['auth','admin'])->group(function () {
 });
 
 
+Route::get('/contact', [ContactController::class,'showForm'])->name('contact.form');
+Route::post('/contact', [ContactController::class,'submit'])->name('contact.submit');
+
+
 
 
 require __DIR__.'/auth.php';
