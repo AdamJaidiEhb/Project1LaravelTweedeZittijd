@@ -17,9 +17,8 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
-        'name',
-        'email',
-        'password',
+        'name','email','password','is_admin',
+    'username','birthday','profile_picture','about_me',
     ];
 
     /**
@@ -42,6 +41,8 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'birthday' => 'date',
+
         ];
     }
 
@@ -49,5 +50,11 @@ class User extends Authenticatable
     {
         return (bool) $this->is_admin;
     }
+
+    public function getRouteKeyName()
+{
+    return 'username';
+}
+
 
 }

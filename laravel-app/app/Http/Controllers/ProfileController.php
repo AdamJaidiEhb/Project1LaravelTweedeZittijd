@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
+use App\Models\User;
 
 class ProfileController extends Controller
 {
@@ -26,16 +27,29 @@ class ProfileController extends Controller
      */
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
-        $request->user()->fill($request->validated());
+        $user = auth()->user();
 
-        if ($request->user()->isDirty('email')) {
-            $request->user()->email_verified_at = null;
+        $data = $request->validate([
+            'username'        => ['nullable','string','max:50','unique:users,username,'.$user->id],
+            'birthday'        => ['nullable','date'],
+            'about_me'        => ['nullable','string','max:1000'],
+            'profile_picture' => ['nullable','image','max:2048'],
+        ]);
+
+        if ($request->hasFile('profile_picture')) {
+            $data['profile_picture'] = $request->file('profile_picture')->store('profiles', 'public');
         }
 
-        $request->user()->save();
+        $user->update($data);
 
-        return Redirect::route('profile.edit')->with('status', 'profile-updated');
+        return back()->with('status', 'Profiel bijgewerkt');
     }
+
+    public function show(User $user)
+{
+    return view('profile.show', compact('user'));
+}
+
 
     /**
      * Delete the user's account.

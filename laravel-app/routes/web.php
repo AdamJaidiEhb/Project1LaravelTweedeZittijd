@@ -23,5 +23,13 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin', [AdminController::class, 'index'])->name('admin.dashboard');
 });
 
+Route::middleware('auth')->group(function () {
+    Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::post('/profile/edit', [ProfileController::class, 'update'])->name('profile.update');
+});
+
+// Publiek profiel (via username)
+Route::get('/profile/{user:username}', [ProfileController::class, 'show'])->name('profile.show');
+
 
 require __DIR__.'/auth.php';
