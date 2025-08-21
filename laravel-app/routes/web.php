@@ -3,6 +3,12 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\NewsController;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AdminNewsController;
+use App\Http\Controllers\AdminFaqController;
+use App\Http\Controllers\ContactController;   // <-- toevoegen
+use App\Http\Controllers\FaqController;
+
 
 Route::get('/news/create', [NewsController::class, 'create']);
 Route::get('/faq', [FaqController::class,'index'])->name('faq.index');
@@ -22,7 +28,6 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-use App\Http\Controllers\AdminController;
 
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin', [AdminController::class, 'index'])->name('admin.dashboard');
@@ -50,7 +55,14 @@ Route::middleware(['auth','admin'])->group(function () {
 Route::get('/contact', [ContactController::class,'showForm'])->name('contact.form');
 Route::post('/contact', [ContactController::class,'submit'])->name('contact.submit');
 
+Route::middleware(['auth','admin'])->prefix('admin')->name('admin.')->group(function() {
+    Route::get('/', [AdminController::class, 'index'])->name('dashboard');
 
+    // Admin News CRUD
+    Route::resource('news', AdminNewsController::class)->except(['show']);
 
+    // Admin FAQ CRUD
+    Route::resource('faq', AdminFaqController::class);
+});
 
 require __DIR__.'/auth.php';

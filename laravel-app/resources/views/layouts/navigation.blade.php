@@ -11,7 +11,7 @@
                 </div>
 
                 <!-- Navigation Links -->
-<div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
         {{ __('Dashboard') }}
     </x-nav-link>
@@ -20,12 +20,22 @@
         {{ __('News') }}
     </x-nav-link>
 
+    <x-nav-link :href="route('faq.index')" :active="request()->routeIs('faq.*')">
+        {{ __('FAQ') }}
+    </x-nav-link>
+
+    <x-nav-link :href="route('contact.form')" :active="request()->routeIs('contact.form')">
+    {{ __('Contact') }}
+</x-nav-link>
+
+
     @auth
         <x-nav-link :href="route('profile.edit')" :active="request()->routeIs('profile.edit')">
             {{ __('Profiel') }}
         </x-nav-link>
     @endauth
 </div>
+
 
 
             <!-- Settings Dropdown -->
@@ -76,10 +86,24 @@
 
     <!-- Responsive Navigation Menu -->
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
-    <div class="pt-2 pb-3 space-y-1">
+<div class="pt-2 pb-3 space-y-1">
     <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
         {{ __('Dashboard') }}
     </x-responsive-nav-link>
+
+    <x-responsive-nav-link :href="route('news.index')" :active="request()->routeIs('news.*')">
+        {{ __('News') }}
+    </x-responsive-nav-link>
+
+    <x-responsive-nav-link :href="route('faq.index')" :active="request()->routeIs('faq.*')">
+        {{ __('FAQ') }}
+    </x-responsive-nav-link>
+
+    <x-nav-link :href="route('contact.form')" :active="request()->routeIs('contact.form')">
+    {{ __('Contact') }}
+</x-nav-link>
+
+
 
     @auth
         <x-responsive-nav-link :href="route('profile.edit')" :active="request()->routeIs('profile.edit')">
@@ -87,6 +111,7 @@
         </x-responsive-nav-link>
     @endauth
 </div>
+
 
 
         <!-- Responsive Settings Options -->

@@ -1,4 +1,10 @@
 <x-app-layout>
-    <h1>Welkom Admin</h1>
-    <p>Je bent ingelogd als admin!</p>
+    <div class="max-w-5xl mx-auto p-6">
+        <h1 class="text-2xl font-bold mb-6">Admin Dashboard</h1>
+
+        <ul class="list-disc pl-5 space-y-2">
+            <li><a href="{{ route('admin.news.index') }}" class="text-blue-600 underline">Beheer nieuwsitems</a></li>
+            <li><a href="{{ route('admin.faq.index') }}" class="text-blue-600 underline">Beheer FAQ</a></li>
+        </ul>
+    </div>
 </x-app-layout>
