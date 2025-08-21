@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\NewsController;
 
 Route::get('/news/create', [NewsController::class, 'create']);
+Route::get('/faq', [FaqController::class,'index'])->name('faq.index');
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -37,6 +39,11 @@ Route::get('/profile/{user:username}', [ProfileController::class, 'show'])->name
 Route::resource('news', NewsController::class)->only(['index','show']);
 Route::middleware('auth')->group(function () {
     Route::resource('news', NewsController::class)->only(['create','store','edit','update','destroy']);
+});
+
+// Admin CRUD
+Route::middleware(['auth','admin'])->group(function () {
+    Route::resource('faq', FaqController::class)->except(['index','show']);
 });
 
 
