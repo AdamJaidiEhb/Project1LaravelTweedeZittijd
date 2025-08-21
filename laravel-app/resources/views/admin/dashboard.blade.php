@@ -3,8 +3,10 @@
         <h1 class="text-2xl font-bold mb-6">Admin Dashboard</h1>
 
         <ul class="list-disc pl-5 space-y-2">
-            <li><a href="{{ route('admin.news.index') }}" class="text-blue-600 underline">Beheer nieuwsitems</a></li>
-            <li><a href="{{ route('admin.faq.index') }}" class="text-blue-600 underline">Beheer FAQ</a></li>
-        </ul>
+    <li><a href="{{ route('admin.news.index') }}" class="text-blue-600 underline">Beheer nieuwsitems</a></li>
+    <li><a href="{{ route('admin.faq.index') }}" class="text-blue-600 underline">Beheer FAQ</a></li>
+    <li><a href="{{ route('admin.users.index') }}" class="text-blue-600 underline">Beheer gebruikers</a></li> {{-- nieuw --}}
+</ul>
+
     </div>
 </x-app-layout>

@@ -19,9 +19,11 @@ class AdminUserSeeder extends Seeder
             ['email' => 'admin@ehb.be'],
             [
                 'name' => 'admin',
+                'name' => 'admin',
                 'email' => 'admin@ehb.be',
                 'password' => Hash::make('Password!321'),
-                'is_admin' => true, // extra veld (moeten we toevoegen in de users table)
+                'is_admin' => true, // extra veld (moeten we toevoegen in de users table),
+                'email_verified_at' => now(), // handig zodat 'verified' middleware niet blokkeert
             ]
         );
     }

@@ -28,8 +28,7 @@ class ContactController extends Controller
         Mail::raw($data['message'], function($message) use ($data){
             $message->to('admin@ehb.be')
                     ->subject('Nieuw contactbericht van ' . $data['name'])
-                    ->from($data['email']);
-        });
+                    ->replyTo($data['email']);        });
 
         return back()->with('status', 'Bericht verzonden!');
     }

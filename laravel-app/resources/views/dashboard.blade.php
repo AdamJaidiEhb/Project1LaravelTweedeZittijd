@@ -1,17 +1,15 @@
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Dashboard') }}
-        </h2>
-    </x-slot>
+    <div class="max-w-5xl mx-auto p-6">
+        <h1 class="text-2xl font-bold mb-6">Admin Dashboard</h1>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
-                    {{ __("You're logged in!") }}
-                </div>
-            </div>
-        </div>
+        @if(session('status'))
+            <div class="mb-4 p-3 bg-green-100 text-green-800 rounded">{{ session('status') }}</div>
+        @endif
+
+        <ul class="list-disc pl-5 space-y-2">
+            <li><a href="{{ route('admin.news.index') }}" class="text-blue-600 underline">Beheer nieuwsitems</a></li>
+            <li><a href="{{ route('admin.faq.index') }}" class="text-blue-600 underline">Beheer FAQ</a></li>
+            <li><a href="{{ route('admin.users.index') }}" class="text-blue-600 underline">Beheer gebruikers</a></li>
+        </ul>
     </div>
 </x-app-layout>

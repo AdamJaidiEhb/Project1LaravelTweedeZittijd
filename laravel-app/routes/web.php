@@ -55,14 +55,20 @@ Route::middleware(['auth','admin'])->group(function () {
 Route::get('/contact', [ContactController::class,'showForm'])->name('contact.form');
 Route::post('/contact', [ContactController::class,'submit'])->name('contact.submit');
 
-Route::middleware(['auth','admin'])->prefix('admin')->name('admin.')->group(function() {
+Route::middleware(['auth','admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('dashboard');
 
-    // Admin News CRUD
     Route::resource('news', AdminNewsController::class)->except(['show']);
-
-    // Admin FAQ CRUD
     Route::resource('faq', AdminFaqController::class);
+
+    // ⬇️ Bind op id i.p.v. username, zodat ook users zonder username werken
+    Route::resource('users', \App\Http\Controllers\AdminUserController::class)
+         ->only(['index','create','store','edit','update'])
+         ->scoped(['user' => 'id']); // <— belangrijk
+
+    Route::patch('users/{user:id}/toggle-admin', [\App\Http\Controllers\AdminUserController::class, 'toggleAdmin'])
+        ->name('users.toggle-admin'); // <— ook op id
 });
+
 
 require __DIR__.'/auth.php';

@@ -99,9 +99,10 @@
         {{ __('FAQ') }}
     </x-responsive-nav-link>
 
-    <x-nav-link :href="route('contact.form')" :active="request()->routeIs('contact.form')">
+    <x-responsive-nav-link :href="route('contact.form')" :active="request()->routeIs('contact.*')">
     {{ __('Contact') }}
-</x-nav-link>
+</x-responsive-nav-link>
+
 
 
 
