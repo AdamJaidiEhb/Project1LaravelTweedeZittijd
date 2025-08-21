@@ -56,5 +56,11 @@ class User extends Authenticatable
     return 'username';
 }
 
+public function news()
+{
+    return $this->hasMany(\App\Models\News::class);
+}
+
+
 
 }

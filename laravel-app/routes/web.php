@@ -2,6 +2,9 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\NewsController;
+
+Route::get('/news/create', [NewsController::class, 'create']);
 
 Route::get('/', function () {
     return view('welcome');
@@ -30,6 +33,13 @@ Route::middleware('auth')->group(function () {
 
 // Publiek profiel (via username)
 Route::get('/profile/{user:username}', [ProfileController::class, 'show'])->name('profile.show');
+
+Route::resource('news', NewsController::class)->only(['index','show']);
+Route::middleware('auth')->group(function () {
+    Route::resource('news', NewsController::class)->only(['create','store','edit','update','destroy']);
+});
+
+
 
 
 require __DIR__.'/auth.php';

@@ -16,6 +16,10 @@
         {{ __('Dashboard') }}
     </x-nav-link>
 
+    <x-nav-link :href="route('news.index')" :active="request()->routeIs('news.*')">
+        {{ __('News') }}
+    </x-nav-link>
+
     @auth
         <x-nav-link :href="route('profile.edit')" :active="request()->routeIs('profile.edit')">
             {{ __('Profiel') }}
